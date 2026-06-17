@@ -5,9 +5,11 @@
    · PRODUCTS array mirrors Firestore document schema exactly.
    · When Firebase is wired, replace loadProducts() with a
      Firestore query — all render/filter/sort code stays the same.
-   ═══════════════════════════════════════════════════════════ */
+    ═══════════════════════════════════════════════════════════ */
 
 'use strict';
+
+import { fetchProducts } from './firebase.js';
 
 /* ─────────────────────────────────────────────
    1. CATEGORY & SUBCATEGORY DEFINITIONS
@@ -439,8 +441,9 @@ const state = {
     activeSubcategory: null,
     sort:              'new',
     page:              1,
-    /** Filtered + sorted results */
     results:           [],
+    lastDoc:           null,
+    isFallback:        false,
 };
 
 /* ─────────────────────────────────────────────
@@ -473,39 +476,93 @@ function getCategoryDef(id) {
 }
 
 /* ─────────────────────────────────────────────
-   7. FILTER & SORT
+   7. FILTER & SORT (MOCK FALLBACK)
 ───────────────────────────────────────────── */
-function filterAndSort() {
-    let list = [...PRODUCTS];
+function filterAndSortFallback(append = false) {
+    if (!append) {
+        let list = [...PRODUCTS];
 
-    // Category filter
-    if (state.activeCategory !== 'all') {
-        list = list.filter(p => p.category === state.activeCategory);
+        // Category filter
+        if (state.activeCategory !== 'all') {
+            list = list.filter(p => p.category === state.activeCategory);
+        }
+
+        // Subcategory filter
+        if (state.activeSubcategory) {
+            list = list.filter(p => p.subcategory === state.activeSubcategory);
+        }
+
+        // Sort
+        switch (state.sort) {
+            case 'new':
+                list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+                break;
+            case 'popular':
+                list.sort((a, b) => b.popular - a.popular);
+                break;
+            case 'price-asc':
+                list.sort((a, b) => a.price - b.price);
+                break;
+            case 'price-desc':
+                list.sort((a, b) => b.price - a.price);
+                break;
+        }
+
+        state.results = list;
+        state.page    = 1;
+    } else {
+        state.page += 1;
     }
 
-    // Subcategory filter
-    if (state.activeSubcategory) {
-        list = list.filter(p => p.subcategory === state.activeSubcategory);
+    renderGrid(append);
+}
+
+/* ─────────────────────────────────────────────
+   7b. FIRESTORE LIVE QUERY
+───────────────────────────────────────────── */
+async function loadProducts(append = false) {
+    if (state.isFallback) {
+        filterAndSortFallback(append);
+        return;
     }
 
-    // Sort
-    switch (state.sort) {
-        case 'new':
-            list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-            break;
-        case 'popular':
-            list.sort((a, b) => b.popular - a.popular);
-            break;
-        case 'price-asc':
-            list.sort((a, b) => a.price - b.price);
-            break;
-        case 'price-desc':
-            list.sort((a, b) => b.price - a.price);
-            break;
-    }
+    try {
+        const category = state.activeCategory !== 'all' ? state.activeCategory : null;
+        const subcategory = state.activeSubcategory;
+        const sort = state.sort;
+        const lastDoc = append ? state.lastDoc : null;
 
-    state.results = list;
-    state.page    = 1;
+        const res = await fetchProducts({
+            category,
+            subcategory,
+            sort,
+            pageSize: PAGE_SIZE,
+            lastDoc,
+        });
+
+        // If initial load returns nothing, Firestore is likely empty -> trigger mock database
+        if (!append && res.products.length === 0) {
+            console.warn("Firestore 'products' collection is empty. Falling back to local mock records.");
+            state.isFallback = true;
+            filterAndSortFallback(false);
+            return;
+        }
+
+        if (append) {
+            state.results = [...state.results, ...res.products];
+        } else {
+            state.results = res.products;
+        }
+        state.lastDoc = res.lastDoc;
+
+        renderGrid(append, res.products);
+    } catch (err) {
+        console.error("Firestore query error (falling back to mock database):", err);
+        if (!append) {
+            state.isFallback = true;
+            filterAndSortFallback(false);
+        }
+    }
 }
 
 /* ─────────────────────────────────────────────
@@ -529,11 +586,15 @@ function renderCard(product) {
                    aria-label="Quick add ${product.name} to cart">+ Quick Add</button>
            </div>`;
 
+    const imgUrl = (product.imageURLs && product.imageURLs.length > 0)
+        ? product.imageURLs[0]
+        : (product.image || 'https://cdn.pixabay.com/photo/2021/03/08/12/06/oxford-shoes-6078951_1280.jpg');
+
     return `
     <article class="product-card product-card--dark" role="listitem" data-id="${product.id}">
         <div class="product-card__img-wrap" style="cursor:pointer;" onclick="goToProduct('${product.id}')">
             <img
-                src="${product.image}"
+                src="${imgUrl}"
                 alt="${product.name}"
                 loading="lazy"
             />
@@ -552,45 +613,64 @@ function renderCard(product) {
 /* ─────────────────────────────────────────────
    9. RENDER GRID
 ───────────────────────────────────────────── */
-function renderGrid(append = false) {
-    const start   = (state.page - 1) * PAGE_SIZE;
-    const end     = state.page * PAGE_SIZE;
-    const visible = state.results.slice(0, end);
-    const total   = state.results.length;
+function renderGrid(append = false, newProducts = []) {
+    const total = state.results.length;
 
     // Show empty state
     const isEmpty = total === 0;
     $emptyState.hidden  = !isEmpty;
     $grid.hidden        = isEmpty;
-    $loadMoreWrap.hidden = isEmpty || total <= PAGE_SIZE;
 
     if (isEmpty) {
         $count.textContent = 'No products found';
+        $loadMoreWrap.hidden = true;
         return;
     }
 
-    // Render cards
+    if (state.isFallback) {
+        // Fallback local pagination
+        const start   = (state.page - 1) * PAGE_SIZE;
+        const end     = state.page * PAGE_SIZE;
+        const visible = state.results.slice(0, end);
+        const allTotal = state.results.length;
+
+        if (!append) {
+            $grid.innerHTML = visible.map(renderCard).join('');
+        } else {
+            const fragment = document.createDocumentFragment();
+            const tmp = document.createElement('div');
+            tmp.innerHTML = state.results.slice(start, end).map(renderCard).join('');
+            while (tmp.firstChild) fragment.appendChild(tmp.firstChild);
+            $grid.appendChild(fragment);
+        }
+
+        $count.textContent = `Showing ${Math.min(end, allTotal)} of ${allTotal} product${allTotal !== 1 ? 's' : ''} (Mock)`;
+        $loadMoreWrap.hidden = end >= allTotal;
+        if (allTotal > PAGE_SIZE) {
+            const remaining = allTotal - end;
+            $loadMoreMeta.textContent = end < allTotal
+                ? `${remaining} more product${remaining !== 1 ? 's' : ''} to load`
+                : '';
+        }
+        return;
+    }
+
+    // Live Firestore logic: state.results has all items fetched so far
     if (!append) {
-        $grid.innerHTML = visible.map(renderCard).join('');
+        $grid.innerHTML = state.results.map(renderCard).join('');
     } else {
         const fragment = document.createDocumentFragment();
         const tmp = document.createElement('div');
-        tmp.innerHTML = state.results.slice(start, end).map(renderCard).join('');
+        tmp.innerHTML = newProducts.map(renderCard).join('');
         while (tmp.firstChild) fragment.appendChild(tmp.firstChild);
         $grid.appendChild(fragment);
     }
 
-    // Count
-    $count.textContent = `Showing ${Math.min(end, total)} of ${total} product${total !== 1 ? 's' : ''}`;
+    $count.textContent = `Showing ${total} product${total !== 1 ? 's' : ''} (Live)`;
 
-    // Load more
-    if (total > PAGE_SIZE) {
-        const remaining = total - end;
-        $loadMoreWrap.hidden = end >= total;
-        $loadMoreMeta.textContent = end < total
-            ? `${remaining} more product${remaining !== 1 ? 's' : ''} to load`
-            : '';
-    }
+    const hasMore = state.lastDoc !== null && newProducts.length === PAGE_SIZE;
+    $loadMoreWrap.hidden = !hasMore;
+    $loadMoreMeta.textContent = hasMore ? 'More products available' : '';
 }
 
 /* ─────────────────────────────────────────────
@@ -645,11 +725,10 @@ function renderFilterPills() {
 /* ─────────────────────────────────────────────
    12. FULL REFRESH
 ───────────────────────────────────────────── */
-function refresh() {
-    filterAndSort();
+async function refresh() {
     renderSubchips();
     renderFilterPills();
-    renderGrid();
+    await loadProducts(false);
 }
 
 /* ─────────────────────────────────────────────
@@ -751,9 +830,12 @@ $emptyReset.addEventListener('click', () => {
 });
 
 // Load More
-$loadMoreBtn.addEventListener('click', () => {
-    state.page += 1;
-    renderGrid(true);
+$loadMoreBtn.addEventListener('click', async () => {
+    if (state.isFallback) {
+        filterAndSortFallback(true);
+    } else {
+        await loadProducts(true);
+    }
 });
 
 // Quick Add button handler (delegated)
@@ -774,15 +856,19 @@ $grid.addEventListener('click', (e) => {
  * TODO: replace with router / Firebase product fetch when wired.
  */
 function goToProduct(productId) {
-    // Future: window.location.href = `product.html?id=${productId}`;
-    console.log('[habbyFootie] Navigate to product:', productId);
+    // Navigate to product detail page
+    window.location.href = `product.html?id=${productId}`;
 }
+
+// Expose to window since script is loaded as an ES module (local scope)
+window.goToProduct = goToProduct;
 
 /* ─────────────────────────────────────────────
    16. CART (stub — wire to Firebase later)
 ───────────────────────────────────────────── */
 function addToCart(productId) {
-    const product = PRODUCTS.find(p => p.id === productId);
+    // Search both live results and local mock database to be safe
+    const product = state.results.find(p => p.id === productId) || PRODUCTS.find(p => p.id === productId);
     if (!product || !product.inStock) return;
 
     const countEl = document.getElementById('cartCount');
