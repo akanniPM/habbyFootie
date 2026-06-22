@@ -188,3 +188,61 @@
         }
     });
 })();
+
+
+/* ─────────────────────────────────────────────
+   6. CART BADGE & QUICK ADD
+───────────────────────────────────────────── */
+function updateCartBadge() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    const countEl = document.getElementById('cartCount');
+    if (countEl) {
+        countEl.textContent = count;
+    }
+}
+
+// Initial count on load
+updateCartBadge();
+
+// Delegated Quick Add handler for grids/carousels
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.product-card__quick-add');
+    if (!btn) return;
+
+    const productId = btn.dataset.id;
+    if (!productId) return;
+
+    const productsList = window.PRODUCTS || [];
+    const product = productsList.find(p => p.id === productId);
+    if (!product || !product.inStock) return;
+
+    // Load current cart, add/increment, save
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const existingIndex = cart.findIndex(item => item.id === productId && item.size === 42); // default size 42 for quick add
+    
+    if (existingIndex !== -1) {
+        cart[existingIndex].quantity += 1;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            size: 42, // default size 42
+            quantity: 1
+        });
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadge();
+
+    // Visual feedback on button
+    const oldText = btn.textContent;
+    btn.textContent = 'Added ✓';
+    btn.disabled = true;
+    setTimeout(() => {
+        btn.textContent = oldText;
+        btn.disabled = false;
+    }, 1000);
+});

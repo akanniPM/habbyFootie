@@ -24,17 +24,17 @@
 
             <!-- Left — nav links -->
             <nav class="main-nav__links" aria-label="Primary navigation">
-                <a href="#" class="main-nav__link is-active">Home</a>
-                <a href="#" class="main-nav__link">
+                <a href="index.html" class="main-nav__link is-active">Home</a>
+                <a href="pages/collection.html" class="main-nav__link">
                     Shop
                     <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
                 </a>
-                <a href="#" class="main-nav__link">Collections</a>
+                <a href="pages/collection.html" class="main-nav__link">Collections</a>
                 <a href="#" class="main-nav__link">About</a>
             </nav>
 
             <!-- Centre — brand -->
-            <a href="#" class="brand-logo">habbyFootie</a>
+            <a href="index.html" class="brand-logo">habbyFootie</a>
 
             <!-- Right — icons -->
             <div class="main-nav__actions">
@@ -81,7 +81,7 @@
                 <div class="hero-divider" aria-hidden="true"></div>
                 <h1>Crafted for<br>the Bold</h1>
                 <p>Premium male footwear. Uncompromising quality.</p>
-                <a href="#new-arrivals" class="hero-carousel__cta">
+                <a href="pages/collection.html" class="hero-carousel__cta">
                     Shop the Collection
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -126,14 +126,14 @@
                     <span class="section-tag">Explore</span>
                     <h2 class="section-title" id="categoriesHeading">Shop by Style</h2>
                 </div>
-                <a href="#" class="section-more-link section-header--dark">
+                <a href="pages/collection.html" class="section-more-link section-header--dark">
                     View all
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
             </header>
             <div class="category-grid">
 
-                <a href="#" class="category-tile" data-reveal data-reveal-delay="1">
+                <a href="pages/collection.html?category=oxfords-derbys" class="category-tile" data-reveal data-reveal-delay="1">
                     <div class="category-tile__img-wrap">
                         <img src="https://cdn.pixabay.com/photo/2021/03/08/12/06/oxford-shoes-6078951_640.jpg"
                             alt="Oxford shoes" loading="lazy" />
@@ -141,7 +141,7 @@
                     <span class="category-tile__label">Oxford</span>
                 </a>
 
-                <a href="#" class="category-tile" data-reveal data-reveal-delay="2">
+                <a href="pages/collection.html?category=loafers" class="category-tile" data-reveal data-reveal-delay="2">
                     <div class="category-tile__img-wrap">
                         <img src="https://cdn.pixabay.com/photo/2021/02/05/08/31/brogue-shoes-5983822_640.jpg"
                             alt="Loafer shoes" loading="lazy" />
@@ -149,7 +149,7 @@
                     <span class="category-tile__label">Loafers</span>
                 </a>
 
-                <a href="#" class="category-tile" data-reveal data-reveal-delay="3">
+                <a href="pages/collection.html?category=sneakers" class="category-tile" data-reveal data-reveal-delay="3">
                     <div class="category-tile__img-wrap">
                         <img src="https://cdn.pixabay.com/photo/2019/07/28/02/55/shoes-4367529_640.jpg"
                             alt="Sneakers" loading="lazy" />
@@ -157,7 +157,7 @@
                     <span class="category-tile__label">Sneakers</span>
                 </a>
 
-                <a href="#" class="category-tile" data-reveal data-reveal-delay="4">
+                <a href="pages/collection.html?category=boots" class="category-tile" data-reveal data-reveal-delay="4">
                     <div class="category-tile__img-wrap">
                         <img src="https://cdn.pixabay.com/photo/2017/08/06/20/53/boots-2598697_640.jpg"
                             alt="Boots" loading="lazy" />
@@ -180,7 +180,7 @@
                     <span class="section-tag">Just In</span>
                     <h2 class="section-title" id="featuredHeading">New Arrivals</h2>
                 </div>
-                <a href="#" class="section-more-link section-header--light">
+                <a href="pages/collection.html" class="section-more-link section-header--light">
                     Shop all
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -189,68 +189,68 @@
             <div class="product-grid">
 
                 <article class="product-card product-card--light" data-reveal data-reveal-delay="1">
-                    <div class="product-card__img-wrap">
+                    <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_002'">
                         <img src="images/aria-johnson-CR1Wo3lTdWY-unsplash.jpg"
-                            alt="Oxford Classic" loading="lazy" />
+                            alt="Wingtip Oxford — Dark Brown" loading="lazy" />
                         <div class="product-card__overlay">
-                            <button class="product-card__quick-add" type="button"
-                                aria-label="Quick add Oxford Classic to cart">+ Quick Add</button>
+                            <button class="product-card__quick-add" type="button" data-id="prod_002"
+                                aria-label="Quick add Wingtip Oxford to cart">+ Quick Add</button>
                         </div>
                         <span class="product-card__badge">New</span>
                     </div>
-                    <div class="product-card__info product-card__info--light">
-                        <span class="product-card__category">Oxford</span>
-                        <h3 class="product-card__name">Oxford Classic</h3>
-                        <p class="product-card__price">&#8358;45,000</p>
-                    </div>
-                </article>
-
-                <article class="product-card product-card--light" data-reveal data-reveal-delay="2">
-                    <div class="product-card__img-wrap">
-                        <img src="images/clay-banks-gDMD50gEibI-unsplash.jpg"
-                            alt="Derby Brogue" loading="lazy" />
-                        <div class="product-card__overlay">
-                            <button class="product-card__quick-add" type="button"
-                                aria-label="Quick add Derby Brogue to cart">+ Quick Add</button>
-                        </div>
-                    </div>
-                    <div class="product-card__info product-card__info--light">
-                        <span class="product-card__category">Brogue</span>
-                        <h3 class="product-card__name">Derby Brogue</h3>
+                    <div class="product-card__info product-card__info--light" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_002'">
+                        <span class="product-card__category">Oxfords &amp; Derbys</span>
+                        <h3 class="product-card__name">Wingtip Oxford — Dark Brown</h3>
                         <p class="product-card__price">&#8358;52,000</p>
                     </div>
                 </article>
 
-                <article class="product-card product-card--light" data-reveal data-reveal-delay="3">
-                    <div class="product-card__img-wrap">
-                        <img src="https://cdn.pixabay.com/photo/2021/02/05/08/31/brogue-shoes-5983822_1280.jpg"
-                            alt="Wingtip Brogue" loading="lazy" />
+                <article class="product-card product-card--light" data-reveal data-reveal-delay="2">
+                    <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_005'">
+                        <img src="images/clay-banks-gDMD50gEibI-unsplash.jpg"
+                            alt="Plain Toe Derby — Tan" loading="lazy" />
                         <div class="product-card__overlay">
-                            <button class="product-card__quick-add" type="button"
-                                aria-label="Quick add Wingtip Brogue to cart">+ Quick Add</button>
+                            <button class="product-card__quick-add" type="button" data-id="prod_005"
+                                aria-label="Quick add Plain Toe Derby to cart">+ Quick Add</button>
+                        </div>
+                    </div>
+                    <div class="product-card__info product-card__info--light" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_005'">
+                        <span class="product-card__category">Oxfords &amp; Derbys</span>
+                        <h3 class="product-card__name">Plain Toe Derby — Tan</h3>
+                        <p class="product-card__price">&#8358;45,000</p>
+                    </div>
+                </article>
+
+                <article class="product-card product-card--light" data-reveal data-reveal-delay="3">
+                    <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_012'">
+                        <img src="https://cdn.pixabay.com/photo/2021/02/05/08/31/brogue-shoes-5983822_1280.jpg"
+                            alt="Semi Brogue — Brown" loading="lazy" />
+                        <div class="product-card__overlay">
+                            <button class="product-card__quick-add" type="button" data-id="prod_012"
+                                aria-label="Quick add Semi Brogue to cart">+ Quick Add</button>
                         </div>
                         <span class="product-card__badge">New</span>
                     </div>
-                    <div class="product-card__info product-card__info--light">
-                        <span class="product-card__category">Brogue</span>
-                        <h3 class="product-card__name">Wingtip Brogue</h3>
-                        <p class="product-card__price">&#8358;48,500</p>
+                    <div class="product-card__info product-card__info--light" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_012'">
+                        <span class="product-card__category">Brogues</span>
+                        <h3 class="product-card__name">Semi Brogue — Brown</h3>
+                        <p class="product-card__price">&#8358;51,000</p>
                     </div>
                 </article>
 
                 <article class="product-card product-card--light" data-reveal data-reveal-delay="4">
-                    <div class="product-card__img-wrap">
+                    <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_001'">
                         <img src="https://cdn.pixabay.com/photo/2021/03/08/12/06/oxford-shoes-6078951_1280.jpg"
-                            alt="Classic Oxford Tan" loading="lazy" />
+                            alt="Cap Toe Oxford — Black" loading="lazy" />
                         <div class="product-card__overlay">
-                            <button class="product-card__quick-add" type="button"
-                                aria-label="Quick add Classic Oxford Tan to cart">+ Quick Add</button>
+                            <button class="product-card__quick-add" type="button" data-id="prod_001"
+                                aria-label="Quick add Cap Toe Oxford to cart">+ Quick Add</button>
                         </div>
                     </div>
-                    <div class="product-card__info product-card__info--light">
-                        <span class="product-card__category">Oxford</span>
-                        <h3 class="product-card__name">Classic Oxford — Tan</h3>
-                        <p class="product-card__price">&#8358;51,000</p>
+                    <div class="product-card__info product-card__info--light" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_001'">
+                        <span class="product-card__category">Oxfords &amp; Derbys</span>
+                        <h3 class="product-card__name">Cap Toe Oxford — Black</h3>
+                        <p class="product-card__price">&#8358;55,000</p>
                     </div>
                 </article>
 
@@ -465,75 +465,80 @@
             <div class="bs-track-wrap">
                 <div class="bs-track" id="bsTrack">
 
-                    <article class="product-card product-card--dark bs-card">
-                        <div class="product-card__img-wrap">
+                    <article class="product-card product-card--dark bs-card" data-id="prod_002">
+                        <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_002'">
                             <img src="images/aria-johnson-CR1Wo3lTdWY-unsplash.jpg"
-                                alt="Oxford Classic" loading="lazy" />
+                                alt="Wingtip Oxford — Dark Brown" loading="lazy" />
                             <div class="product-card__overlay">
-                                <button class="product-card__quick-add" type="button">+ Quick Add</button>
+                                <button class="product-card__quick-add" type="button" data-id="prod_002"
+                                    aria-label="Quick add Wingtip Oxford to cart">+ Quick Add</button>
                             </div>
                         </div>
-                        <div class="product-card__info product-card__info--dark">
-                            <span class="product-card__category">Oxford</span>
-                            <h3 class="product-card__name">Oxford Classic</h3>
-                            <p class="product-card__price">&#8358;45,000</p>
-                        </div>
-                    </article>
-
-                    <article class="product-card product-card--dark bs-card">
-                        <div class="product-card__img-wrap">
-                            <img src="images/clay-banks-gDMD50gEibI-unsplash.jpg"
-                                alt="Derby Brogue" loading="lazy" />
-                            <div class="product-card__overlay">
-                                <button class="product-card__quick-add" type="button">+ Quick Add</button>
-                            </div>
-                        </div>
-                        <div class="product-card__info product-card__info--dark">
-                            <span class="product-card__category">Brogue</span>
-                            <h3 class="product-card__name">Derby Brogue</h3>
+                        <div class="product-card__info product-card__info--dark" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_002'">
+                            <span class="product-card__category">Oxfords &amp; Derbys</span>
+                            <h3 class="product-card__name">Wingtip Oxford — Dark Brown</h3>
                             <p class="product-card__price">&#8358;52,000</p>
                         </div>
                     </article>
 
-                    <article class="product-card product-card--dark bs-card">
-                        <div class="product-card__img-wrap">
+                    <article class="product-card product-card--dark bs-card" data-id="prod_005">
+                        <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_005'">
+                            <img src="images/clay-banks-gDMD50gEibI-unsplash.jpg"
+                                alt="Plain Toe Derby — Tan" loading="lazy" />
+                            <div class="product-card__overlay">
+                                <button class="product-card__quick-add" type="button" data-id="prod_005"
+                                    aria-label="Quick add Plain Toe Derby to cart">+ Quick Add</button>
+                            </div>
+                        </div>
+                        <div class="product-card__info product-card__info--dark" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_005'">
+                            <span class="product-card__category">Oxfords &amp; Derbys</span>
+                            <h3 class="product-card__name">Plain Toe Derby — Tan</h3>
+                            <p class="product-card__price">&#8358;45,000</p>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--dark bs-card" data-id="prod_011">
+                        <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_011'">
                             <img src="https://cdn.pixabay.com/photo/2021/02/05/08/31/brogue-shoes-5983822_1280.jpg"
-                                alt="Wingtip Brogue" loading="lazy" />
+                                alt="Full Brogue Wingtip — Black" loading="lazy" />
                             <div class="product-card__overlay">
-                                <button class="product-card__quick-add" type="button">+ Quick Add</button>
+                                <button class="product-card__quick-add" type="button" data-id="prod_011"
+                                    aria-label="Quick add Full Brogue Wingtip to cart">+ Quick Add</button>
                             </div>
                         </div>
-                        <div class="product-card__info product-card__info--dark">
-                            <span class="product-card__category">Brogue</span>
-                            <h3 class="product-card__name">Wingtip Brogue</h3>
-                            <p class="product-card__price">&#8358;48,500</p>
+                        <div class="product-card__info product-card__info--dark" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_011'">
+                            <span class="product-card__category">Brogues</span>
+                            <h3 class="product-card__name">Full Brogue Wingtip — Black</h3>
+                            <p class="product-card__price">&#8358;57,000</p>
                         </div>
                     </article>
 
-                    <article class="product-card product-card--dark bs-card">
-                        <div class="product-card__img-wrap">
+                    <article class="product-card product-card--dark bs-card" data-id="prod_001">
+                        <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_001'">
                             <img src="https://cdn.pixabay.com/photo/2021/03/08/12/06/oxford-shoes-6078951_1280.jpg"
-                                alt="Oxford Tan" loading="lazy" />
+                                alt="Cap Toe Oxford — Black" loading="lazy" />
                             <div class="product-card__overlay">
-                                <button class="product-card__quick-add" type="button">+ Quick Add</button>
+                                <button class="product-card__quick-add" type="button" data-id="prod_001"
+                                    aria-label="Quick add Cap Toe Oxford to cart">+ Quick Add</button>
                             </div>
                         </div>
-                        <div class="product-card__info product-card__info--dark">
-                            <span class="product-card__category">Oxford</span>
-                            <h3 class="product-card__name">Classic Oxford — Tan</h3>
-                            <p class="product-card__price">&#8358;51,000</p>
+                        <div class="product-card__info product-card__info--dark" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_001'">
+                            <span class="product-card__category">Oxfords &amp; Derbys</span>
+                            <h3 class="product-card__name">Cap Toe Oxford — Black</h3>
+                            <p class="product-card__price">&#8358;55,000</p>
                         </div>
                     </article>
 
-                    <article class="product-card product-card--dark bs-card">
-                        <div class="product-card__img-wrap">
+                    <article class="product-card product-card--dark bs-card" data-id="prod_017">
+                        <div class="product-card__img-wrap" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_017'">
                             <img src="https://cdn.pixabay.com/photo/2017/08/06/20/53/boots-2598697_640.jpg"
-                                alt="Chelsea Boot" loading="lazy" />
+                                alt="Chelsea Boot — Black" loading="lazy" />
                             <div class="product-card__overlay">
-                                <button class="product-card__quick-add" type="button">+ Quick Add</button>
+                                <button class="product-card__quick-add" type="button" data-id="prod_017"
+                                    aria-label="Quick add Chelsea Boot to cart">+ Quick Add</button>
                             </div>
                         </div>
-                        <div class="product-card__info product-card__info--dark">
+                        <div class="product-card__info product-card__info--dark" style="cursor:pointer;" onclick="window.location.href='pages/product.html?id=prod_017'">
                             <span class="product-card__category">Boots</span>
                             <h3 class="product-card__name">Chelsea Boot — Black</h3>
                             <p class="product-card__price">&#8358;62,000</p>
@@ -558,7 +563,7 @@
                 The finest footwear you will discover this season —
                 for those who understand that quality always outlasts quantity.
             </p>
-            <a href="#" class="btn-outline-gold" data-reveal>
+            <a href="pages/collection.html" class="btn-outline-gold" data-reveal>
                 Explore the Collection
                 <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
             </a>
@@ -606,7 +611,7 @@
 
             <!-- Brand column -->
             <div>
-                <a href="#" class="footer-brand__logo">habbyFootie</a>
+                <a href="index.html" class="footer-brand__logo">habbyFootie</a>
                 <p class="footer-brand__tagline">Premium male footwear.<br>Crafted to be worn for life.</p>
                 <div class="footer-social" aria-label="Social media links">
                     <a href="#" class="footer-social__link" aria-label="Instagram">
@@ -624,12 +629,12 @@
             <!-- Shop links -->
             <nav class="footer-nav-col" aria-label="Shop links">
                 <p class="footer-nav-col__heading">Shop</p>
-                <a href="#">New Arrivals</a>
-                <a href="#">Oxfords</a>
-                <a href="#">Loafers</a>
-                <a href="#">Boots</a>
-                <a href="#">Sneakers</a>
-                <a href="#">Sale</a>
+                <a href="pages/collection.html">New Arrivals</a>
+                <a href="pages/collection.html?category=oxfords-derbys">Oxfords</a>
+                <a href="pages/collection.html?category=loafers">Loafers</a>
+                <a href="pages/collection.html?category=boots">Boots</a>
+                <a href="pages/collection.html?category=sneakers">Sneakers</a>
+                <a href="pages/collection.html">Sale</a>
             </nav>
 
             <!-- Help links -->
@@ -671,6 +676,7 @@
     <!-- ═══════════════════════════════════════════
          JS
     ══════════════════════════════════════════════ -->
+    <script src="js/products-data.js"></script>
     <script src="js/highend.js"></script>
 
 </body>

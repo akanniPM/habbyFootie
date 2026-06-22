@@ -1354,3 +1354,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     .newsletter-field { flex-direction: column; }
     .newsletter-field button { width: 100%; }
 }
+
+/* Global utility to prevent layout/display classes from overriding hidden attribute */
+[hidden] {
+    display: none !important;
+}
+

@@ -9,8 +9,6 @@
 
 'use strict';
 
-import { fetchProducts } from './firebase.js';
-
 /* ─────────────────────────────────────────────
    1. CATEGORY & SUBCATEGORY DEFINITIONS
 ───────────────────────────────────────────── */
@@ -120,313 +118,7 @@ const CATEGORIES = [
      PRODUCTS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
    Everything below stays the same.
 ───────────────────────────────────────────── */
-const IMG = {
-    oxford1: 'https://cdn.pixabay.com/photo/2021/03/08/12/06/oxford-shoes-6078951_1280.jpg',
-    oxford2: '../images/aria-johnson-CR1Wo3lTdWY-unsplash.jpg',
-    brogue1: 'https://cdn.pixabay.com/photo/2021/02/05/08/31/brogue-shoes-5983822_1280.jpg',
-    brogue2: '../images/clay-banks-gDMD50gEibI-unsplash.jpg',
-    loafer1: 'https://cdn.pixabay.com/photo/2020/07/30/11/39/shoe-5449711_1280.jpg',
-    sneaker1:'https://cdn.pixabay.com/photo/2019/07/28/02/55/shoes-4367529_640.jpg',
-    boot1:   'https://cdn.pixabay.com/photo/2017/08/06/20/53/boots-2598697_640.jpg',
-};
-
-const PRODUCTS = [
-    // ── OXFORDS & DERBYS ──────────────────────────
-    {
-        id: 'prod_001',
-        name: 'Cap Toe Oxford — Black',
-        category: 'oxfords-derbys',
-        subcategory: 'cap-toe',
-        price: 55000,
-        image: IMG.oxford1,
-        badge: 'New',
-        popular: 88,
-        inStock: true,
-        createdAt: '2026-03-01',
-    },
-    {
-        id: 'prod_002',
-        name: 'Wingtip Oxford — Dark Brown',
-        category: 'oxfords-derbys',
-        subcategory: 'wingtip-oxford',
-        price: 52000,
-        image: IMG.oxford2,
-        badge: null,
-        popular: 75,
-        inStock: true,
-        createdAt: '2026-02-20',
-    },
-    {
-        id: 'prod_003',
-        name: 'Wholecut Oxford — Burgundy',
-        category: 'oxfords-derbys',
-        subcategory: 'wholecut',
-        price: 68000,
-        image: IMG.oxford1,
-        badge: 'New',
-        popular: 82,
-        inStock: true,
-        createdAt: '2026-03-05',
-    },
-    {
-        id: 'prod_004',
-        name: 'Patent Leather Oxford — Black',
-        category: 'oxfords-derbys',
-        subcategory: 'patent',
-        price: 72000,
-        image: IMG.oxford2,
-        badge: null,
-        popular: 60,
-        inStock: true,
-        createdAt: '2026-01-15',
-    },
-    {
-        id: 'prod_005',
-        name: 'Plain Toe Derby — Tan',
-        category: 'oxfords-derbys',
-        subcategory: 'plain-toe-derby',
-        price: 45000,
-        image: IMG.brogue2,
-        badge: null,
-        popular: 70,
-        inStock: true,
-        createdAt: '2026-01-28',
-    },
-    {
-        id: 'prod_006',
-        name: 'Suede Derby — Chocolate',
-        category: 'oxfords-derbys',
-        subcategory: 'suede-derby',
-        price: 48000,
-        image: IMG.brogue1,
-        badge: null,
-        popular: 65,
-        inStock: false,
-        createdAt: '2026-02-10',
-    },
-    // ── LOAFERS ───────────────────────────────────
-    {
-        id: 'prod_007',
-        name: 'Penny Loafer — Cognac',
-        category: 'loafers',
-        subcategory: 'penny',
-        price: 49000,
-        image: IMG.loafer1,
-        badge: null,
-        popular: 90,
-        inStock: true,
-        createdAt: '2026-02-05',
-    },
-    {
-        id: 'prod_008',
-        name: 'Tassel Loafer — Black',
-        category: 'loafers',
-        subcategory: 'tassel',
-        price: 53000,
-        image: IMG.loafer1,
-        badge: 'New',
-        popular: 78,
-        inStock: true,
-        createdAt: '2026-03-08',
-    },
-    {
-        id: 'prod_009',
-        name: 'Horsebit Loafer — Dark Brown',
-        category: 'loafers',
-        subcategory: 'horsebit',
-        price: 78000,
-        image: IMG.loafer1,
-        badge: null,
-        popular: 85,
-        inStock: true,
-        createdAt: '2026-01-20',
-    },
-    {
-        id: 'prod_010',
-        name: 'Venetian Loafer — Tan',
-        category: 'loafers',
-        subcategory: 'venetian',
-        price: 44000,
-        image: IMG.loafer1,
-        badge: null,
-        popular: 55,
-        inStock: true,
-        createdAt: '2026-01-10',
-    },
-    // ── BROGUES ───────────────────────────────────
-    {
-        id: 'prod_011',
-        name: 'Full Brogue Wingtip — Black',
-        category: 'brogues',
-        subcategory: 'full-brogue',
-        price: 57000,
-        image: IMG.brogue1,
-        badge: null,
-        popular: 80,
-        inStock: true,
-        createdAt: '2026-02-14',
-    },
-    {
-        id: 'prod_012',
-        name: 'Semi Brogue — Brown',
-        category: 'brogues',
-        subcategory: 'semi-brogue',
-        price: 51000,
-        image: IMG.brogue2,
-        badge: 'New',
-        popular: 72,
-        inStock: true,
-        createdAt: '2026-03-02',
-    },
-    {
-        id: 'prod_013',
-        name: 'Quarter Brogue — Tan',
-        category: 'brogues',
-        subcategory: 'quarter-brogue',
-        price: 47000,
-        image: IMG.brogue1,
-        badge: null,
-        popular: 58,
-        inStock: true,
-        createdAt: '2026-01-25',
-    },
-    // ── MONK STRAPS ───────────────────────────────
-    {
-        id: 'prod_014',
-        name: 'Single Monk Strap — Black',
-        category: 'monk-straps',
-        subcategory: 'single-monk',
-        price: 58000,
-        image: IMG.oxford1,
-        badge: null,
-        popular: 73,
-        inStock: true,
-        createdAt: '2026-02-01',
-    },
-    {
-        id: 'prod_015',
-        name: 'Double Monk Strap — Cognac',
-        category: 'monk-straps',
-        subcategory: 'double-monk',
-        price: 63000,
-        image: IMG.oxford2,
-        badge: 'New',
-        popular: 88,
-        inStock: true,
-        createdAt: '2026-03-07',
-    },
-    {
-        id: 'prod_016',
-        name: 'Suede Monk Strap — Charcoal',
-        category: 'monk-straps',
-        subcategory: 'suede-monk',
-        price: 55000,
-        image: IMG.brogue2,
-        badge: null,
-        popular: 62,
-        inStock: true,
-        createdAt: '2026-02-18',
-    },
-    // ── BOOTS ─────────────────────────────────────
-    {
-        id: 'prod_017',
-        name: 'Chelsea Boot — Black',
-        category: 'boots',
-        subcategory: 'chelsea',
-        price: 62000,
-        image: IMG.boot1,
-        badge: null,
-        popular: 95,
-        inStock: true,
-        createdAt: '2026-01-05',
-    },
-    {
-        id: 'prod_018',
-        name: 'Chukka Boot — Sand Suede',
-        category: 'boots',
-        subcategory: 'chukka',
-        price: 54000,
-        image: IMG.boot1,
-        badge: 'New',
-        popular: 80,
-        inStock: true,
-        createdAt: '2026-03-04',
-    },
-    {
-        id: 'prod_019',
-        name: 'Dress Boot — Dark Brown',
-        category: 'boots',
-        subcategory: 'dress-boot',
-        price: 68000,
-        image: IMG.boot1,
-        badge: null,
-        popular: 77,
-        inStock: true,
-        createdAt: '2026-02-22',
-    },
-    {
-        id: 'prod_020',
-        name: 'Combat Boot — Black',
-        category: 'boots',
-        subcategory: 'combat',
-        price: 71000,
-        image: IMG.boot1,
-        badge: null,
-        popular: 69,
-        inStock: true,
-        createdAt: '2026-01-30',
-    },
-    // ── SNEAKERS ──────────────────────────────────
-    {
-        id: 'prod_021',
-        name: 'Minimalist Leather Trainer — White',
-        category: 'sneakers',
-        subcategory: 'minimalist-trainer',
-        price: 48000,
-        image: IMG.sneaker1,
-        badge: 'New',
-        popular: 92,
-        inStock: true,
-        createdAt: '2026-03-09',
-    },
-    {
-        id: 'prod_022',
-        name: 'Retro Runner — Navy / White',
-        category: 'sneakers',
-        subcategory: 'retro-running',
-        price: 52000,
-        image: IMG.sneaker1,
-        badge: null,
-        popular: 84,
-        inStock: true,
-        createdAt: '2026-02-28',
-    },
-    {
-        id: 'prod_023',
-        name: 'High-Top Leather — Black',
-        category: 'sneakers',
-        subcategory: 'high-top',
-        price: 56000,
-        image: IMG.sneaker1,
-        badge: null,
-        popular: 76,
-        inStock: true,
-        createdAt: '2026-02-12',
-    },
-    // ── CASUAL & SANDALS ──────────────────────────
-    {
-        id: 'prod_024',
-        name: 'Italian Driving Shoe — Cognac',
-        category: 'casual-sandals',
-        subcategory: 'driving-shoe',
-        price: 41000,
-        image: IMG.loafer1,
-        badge: 'New',
-        popular: 66,
-        inStock: true,
-        createdAt: '2026-03-06',
-    },
-];
+// Note: PRODUCTS and IMG arrays are now loaded globally from js/products-data.js
 
 /* ─────────────────────────────────────────────
    3. PAGINATION CONFIG
@@ -532,7 +224,7 @@ async function loadProducts(append = false) {
         const sort = state.sort;
         const lastDoc = append ? state.lastDoc : null;
 
-        const res = await fetchProducts({
+        const res = await window.fetchProducts({
             category,
             subcategory,
             sort,
@@ -884,4 +576,21 @@ function addToCart(productId) {
 /* ─────────────────────────────────────────────
    17. INIT
 ───────────────────────────────────────────── */
+// Parse category/subcategory from URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const catParam = urlParams.get('category');
+const subcatParam = urlParams.get('subcategory');
+
+if (catParam) {
+    state.activeCategory = catParam;
+    $catTabs.querySelectorAll('.cat-tab').forEach(t => {
+        const isActive = t.dataset.category === catParam;
+        t.classList.toggle('is-active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+}
+if (subcatParam) {
+    state.activeSubcategory = subcatParam;
+}
+
 refresh();

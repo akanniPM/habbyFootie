@@ -24,7 +24,7 @@
         <div class="container main-nav__inner">
 
             <nav class="main-nav__links" aria-label="Primary navigation">
-                <a href="../highend.html" class="main-nav__link">Home</a>
+                <a href="../index.html" class="main-nav__link">Home</a>
                 <a href="#" class="main-nav__link is-active">
                     Shop
                     <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
@@ -33,7 +33,7 @@
                 <a href="#" class="main-nav__link">About</a>
             </nav>
 
-            <a href="../highend.html" class="brand-logo">habbyFootie</a>
+            <a href="../index.html" class="brand-logo">habbyFootie</a>
 
             <div class="main-nav__actions">
                 <button class="nav-icon-btn" aria-label="Search">
@@ -42,10 +42,10 @@
                 <button class="nav-icon-btn" aria-label="Wishlist">
                     <span class="material-symbols-outlined">favorite</span>
                 </button>
-                <button class="nav-icon-btn" aria-label="Cart (0 items)">
+                <a href="cart.html" class="nav-icon-btn" aria-label="Cart (0 items)">
                     <span class="material-symbols-outlined">shopping_bag</span>
                     <span class="cart-badge" id="cartCount">0</span>
-                </button>
+                </a>
             </div>
 
         </div>
@@ -59,7 +59,7 @@
         <div class="col-hero__overlay" aria-hidden="true"></div>
         <div class="container col-hero__inner">
             <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="../highend.html" class="breadcrumb__link">Home</a>
+                <a href="../index.html" class="breadcrumb__link">Home</a>
                 <span class="breadcrumb__sep" aria-hidden="true">
                     <span class="material-symbols-outlined">chevron_right</span>
                 </span>
@@ -166,7 +166,7 @@
         <div class="container site-footer__top">
 
             <div>
-                <a href="../highend.html" class="footer-brand__logo">habbyFootie</a>
+                <a href="../index.html" class="footer-brand__logo">habbyFootie</a>
                 <p class="footer-brand__tagline">Premium male footwear.<br>Crafted to be worn for life.</p>
                 <div class="footer-social" aria-label="Social media links">
                     <a href="#" class="footer-social__link" aria-label="Instagram">
@@ -183,12 +183,12 @@
 
             <nav class="footer-nav-col" aria-label="Shop links">
                 <p class="footer-nav-col__heading">Shop</p>
-                <a href="#">New Arrivals</a>
-                <a href="#">Oxfords</a>
-                <a href="#">Loafers</a>
-                <a href="#">Boots</a>
-                <a href="#">Sneakers</a>
-                <a href="#">Sale</a>
+                <a href="collection.html">New Arrivals</a>
+                <a href="collection.html?category=oxfords-derbys">Oxfords</a>
+                <a href="collection.html?category=loafers">Loafers</a>
+                <a href="collection.html?category=boots">Boots</a>
+                <a href="collection.html?category=sneakers">Sneakers</a>
+                <a href="collection.html">Sale</a>
             </nav>
 
             <nav class="footer-nav-col" aria-label="Help links">
@@ -225,7 +225,16 @@
     </footer>
 
 
-    <script type="module" src="../js/collection.js"></script>
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="../js/products-data.js"></script>
+    <script src="../js/firebase.js"></script>
+    <script src="../js/collection.js"></script>
 
 </body>
 </html>
